@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Product Catalog</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f3f3;color:#111}
+header{background:#111;color:#fff;padding:22px 18px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:25px} header p{margin:5px 0 0;color:#bbb}
+.container{max-width:900px;margin:auto;padding:18px}
+.search{width:100%;padding:14px 16px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:18px}
+.card{background:#fff;border-radius:18px;margin-bottom:20px;overflow:hidden;box-shadow:0 4px 18px #00000012}
+.photo{width:100%;height:300px;object-fit:contain;background:#fafafa}
+.content{padding:18px}.tag{font-size:13px;color:#a00;font-weight:bold;text-transform:uppercase}
+h2{margin:7px 0;font-size:22px}.price{display:inline-block;background:#111;color:#fff;padding:10px 15px;border-radius:10px;font-size:20px;font-weight:bold;margin:8px 0 15px}
+.info{line-height:1.7;color:#444}.btn{display:block;text-align:center;text-decoration:none;background:#b00000;color:white;padding:13px;border-radius:10px;font-weight:bold;margin-top:14px}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{margin:0}.photo{height:260px}}
+</style>
+</head>
+<body>
+<header><h1>PRODUCT CATALOG</h1><p>Car Accessories</p></header>
+<div class="container">
+<input id="search" class="search" placeholder="🔎 Product search..." oninput="filterProducts()">
+<div id="products" class="grid"></div>
+</div>
+<script>
+const products=[
+ {name:"Bolero White Batman Mirror Cover",price:"₹899 / Pair",image:"images/bolero-white.jpg",color:"White",details:"Premium ABS plastic • Perfect fit • Stylish look • Easy to install",fit:"Mahindra Bolero"},
+ {name:"Bolero Black Batman Mirror Cover",price:"₹899 / Pair",image:"images/bolero-black.jpg",color:"Black",details:"Premium ABS plastic • Perfect fit • Stylish look • Easy to install",fit:"Mahindra Bolero"}
+];
+function show(list){
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="card">
+  <img class="photo" src="${p.image}" alt="${p.name}">
+  <div class="content">
+   <div class="tag">Batman Mirror Cover</div>
+   <h2>${p.name}</h2>
+   <div class="price">${p.price}</div>
+   <div class="info"><b>Suitable For:</b> ${p.fit}<br><b>Color:</b> ${p.color}<br><b>Details:</b> ${p.details}</div>
+   <a class="btn" href="https://wa.me/?text=${encodeURIComponent("Hello, I want to enquire about: "+p.name)}">WHATSAPP ENQUIRY</a>
+  </div>
+ </article>`).join("");
+}
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ show(products.filter(p=>(p.name+" "+p.color+" "+p.fit).toLowerCase().includes(q)));
+}
+show(products);
+</script>
+</body>
+</html>
